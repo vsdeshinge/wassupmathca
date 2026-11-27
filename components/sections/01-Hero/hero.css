@@ -1,0 +1,54 @@
+/* V19: each mobile footer group owns its space, including at 320px wide. */
+@media (max-width: 767px), (max-width: 1023px) and (pointer: coarse) {
+  .wm-hero,
+  .wm-hero-frame { min-height: 0; }
+
+  .wm-hero-footer {
+    left: max(16px, env(safe-area-inset-left));
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    grid-template-columns: minmax(0, 1fr) 72px 94px;
+    align-items: end;
+    column-gap: 8px;
+  }
+
+  .wm-hero-hours { align-self: end; padding-bottom: 6px; }
+  .wm-hero-hours p { white-space: nowrap; }
+  .wm-hero-hours p:first-child { font-size: 10px; }
+  .wm-hero-hours p:last-child { font-size: 12px; }
+
+  .wm-hero-location {
+    width: 72px;
+    max-width: none;
+    min-height: 44px;
+    gap: 4px;
+    align-self: end;
+    font-size: 12px;
+  }
+  .wm-hero-address { display: none; }
+  .wm-hero-location-label { display: inline; white-space: nowrap; }
+
+  .wm-hero-actions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    width: 94px;
+  }
+  .wm-hero-icon-action { width: 44px; height: 44px; }
+  .wm-hero-discover {
+    justify-content: center;
+    width: 94px;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 350px) {
+  .wm-hero-footer {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    column-gap: 6px;
+  }
+}

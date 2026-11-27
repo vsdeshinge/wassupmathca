@@ -1,0 +1,37 @@
+/* V19 — native page scrolling around an independently swipeable centre card. */
+.wm-menu-section { position:relative; padding:0 12px; overflow:clip; }
+.wm-menu-stage-shell { position:relative; width:100%; max-width:1680px; margin:0 auto; height:100dvh; min-height:0; max-height:none; }
+.wm-menu-stage { position:relative; width:min(100%,760px); height:100%; margin:0 auto; touch-action:pan-y pinch-zoom; outline-offset:-4px; user-select:none; }
+.wm-menu-stage:focus-visible {outline:2px solid #1a3d4a}
+.wm-menu-stack {position:absolute; inset:0; display:grid; place-items:center; isolation:isolate;}
+.wm-menu-card {position:absolute; display:block; width:min(94%,700px); aspect-ratio:5/3; max-height:440px; overflow:hidden; border:0; border-radius:0; color:white; background:#b6c9b2; text-decoration:none; box-shadow:0 14px 30px rgba(10,37,44,.11); transform-origin:center; will-change:transform,opacity; backface-visibility:hidden; contain:layout paint style; -webkit-tap-highlight-color:transparent;pointer-events:none;}
+.wm-menu-card[data-active="true"] {pointer-events:auto;touch-action:pinch-zoom;}
+.wm-menu-card::after {content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--wm-card-dim,0));pointer-events:none;}
+.wm-menu-card:focus-visible {outline:3px solid #fff; outline-offset:-7px}
+.wm-menu-card__media {display:block; width:100%; height:100%; object-fit:cover; border-radius:0; pointer-events:none}
+.wm-menu-card__shade {position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top,rgba(10,27,31,.69),transparent 44%)}
+.wm-menu-card__caption {position:absolute; inset:auto 0 0; width:100%; display:flex; justify-content:space-between; align-items:flex-end; gap:12px; padding:20px 23px; pointer-events:none;}
+.wm-menu-card__name {min-width:0; font-size:clamp(1.05rem,1.65vw,1.55rem); line-height:1.12; overflow-wrap:anywhere;}
+.wm-menu-card__action {display:inline-flex; align-items:center; justify-content:flex-end; gap:9px; min-height:38px; padding:7px 9px; border:1px solid rgba(255,255,255,.85); white-space:nowrap; flex:none;}
+.wm-menu-card__more {display:inline-block; max-width:0; opacity:0; overflow:hidden; font-family:Arial,sans-serif; font-size:10px; letter-spacing:.08em; transition:max-width .25s ease, opacity .25s ease;}
+@media(hover:hover) {.wm-menu-card:hover .wm-menu-card__more,.wm-menu-card:focus-visible .wm-menu-card__more{max-width:100px;opacity:1}.wm-menu-card:hover .wm-menu-card__action{background:rgba(255,255,255,.17)}}
+@media(max-width:900px){.wm-menu-stage-shell{min-height:0;height:100dvh}.wm-menu-stage{width:min(100%,690px)}.wm-menu-card{width:min(92%,630px)}}
+@media(max-width:767px),(pointer:coarse){
+ .wm-menu-section {padding:0;touch-action:pan-y pinch-zoom;}
+ .wm-menu-stage-shell {height:100dvh;min-height:0;max-height:none;display:grid;place-items:center;touch-action:pan-y pinch-zoom;}
+ /* Real blank space stays outside the stack, so a thumb can scroll the page. */
+ .wm-menu-stage {width:min(calc(100% - 48px),690px);height:calc(100% - 144px);overflow:clip;touch-action:pan-y pinch-zoom;}
+ .wm-menu-card {width:var(--wm-mobile-card-width,90%);aspect-ratio:4/3;max-height:none;}
+ .wm-menu-card__caption {padding:12px 13px;gap:8px;}
+ .wm-menu-card__name {font-size:clamp(1rem,4vw,1.25rem);}
+ .wm-menu-card__action {min-height:34px;padding:5px 8px;gap:6px;}
+ .wm-menu-card__more {max-width:100px;opacity:1;font-size:9px;}
+}
+@media(max-height:500px) and (pointer:coarse){
+ .wm-menu-stage {height:calc(100% - 104px);}
+ .wm-menu-card__caption {padding:9px;}
+ .wm-menu-card__name {font-size:.95rem;}
+ .wm-menu-card__more {font-size:8px;}
+ .wm-menu-card__action {padding:4px;gap:4px;}
+}
+@media(prefers-reduced-motion:reduce){.wm-menu-card__more{transition:none}}
