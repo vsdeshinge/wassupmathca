@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "NF Le Petit Cochon";
+  src: url("/fonts/nf-le-petit-cochon.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Pencilant Script";
+  src: url("/fonts/pencilant-script.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+:root {
+  --monsoon: #1a3d4a;
+  --earth-red: #6b2020;
+  --cream: #f9f7f4;
+  --charcoal: #1e1e1e;
+  --font-primary: "NF Le Petit Cochon", sans-serif;
+  --font-secondary: "Pencilant Script", cursive;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--monsoon); scroll-behavior: auto; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-secondary);
+  overflow-x: clip;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection { background: var(--earth-red); color: var(--cream); }
+
+.brand-display {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.brand-secondary {
+  font-family: var(--font-secondary);
+}
+
+.ui-copy {
+  font-family: var(--font-secondary);
+  letter-spacing: 0.02em;
+}
+
+.text-balance { text-wrap: balance; }
+
+/* 1.618 modular typography scale, with responsive clamps for mobile and desktop. */
+:root {
+  --type-xs: .764rem;
+  --type-sm: 1rem;
+  --type-md: 1.236rem;
+  --type-lg: 1.618rem;
+  --type-xl: 2.618rem;
+  --type-2xl: 4.236rem;
+  --type-3xl: 6.854rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* V19: half-size capybara, preserving the supplied artwork and both tones.
+   The SVG's 27x41 viewport scales the original 54x82 image and hotspot equally. */
+@media (hover: hover) and (pointer: fine) {
+  html { --wm-mascot-cursor: url("/mascot/cursor-dark-small.svg") 8 5, auto; }
+  html[data-cursor-surface="dark"] { --wm-mascot-cursor: url("/mascot/cursor-light-small.svg") 8 5, auto; }
+  body, body * { cursor: var(--wm-mascot-cursor) !important; }
+  input, textarea, [contenteditable="true"] { cursor: text !important; }
+}
+/* Typographic rhythm for compact body text and headings. */
+.brand-display { text-wrap: balance; }
+.brand-secondary { line-height: 1.45; }
+
+/* V13: layered liquid-glass navbar from provided .glass-card reference.
+   Keep original pill dimensions and click targets; only the surface changes. */
+.wm-liquid-navbar {
+  --wm-nav-ink: #f9f7f4;
+  --wm-nav-button-ink: #1a3d4a;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.27);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--wm-nav-border);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 10px 5px rgba(255, 255, 255, 0.5);
+  transition: border-color 300ms ease, color 300ms ease, box-shadow 300ms ease;
+}
+.wm-liquid-navbar--dark {
+  --wm-nav-border: rgba(255, 255, 255, 0.95);
+  --wm-nav-ink: #ffffff;
+  --wm-nav-button-ink: #1a3d4a;
+}
+.wm-liquid-navbar--light {
+  --wm-nav-border: #1a3d4a;
+  --wm-nav-ink: #1a3d4a;
+  --wm-nav-button-ink: #f9f7f4;
+}
+.wm-liquid-navbar::before,
+.wm-liquid-navbar::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+.wm-liquid-navbar::before {
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+}
+.wm-liquid-navbar::after {
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.8), transparent, rgba(255,255,255,0.3));
+}
+.wm-liquid-navbar > * { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .wm-liquid-navbar { transition: none; }
+}

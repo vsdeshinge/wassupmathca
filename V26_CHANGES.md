@@ -1,0 +1,1 @@
+V26: preserves V25 six-panel projection, restores V24 central wheel lane and desktop section snapping. All nine drinks loop. Idle autoplay advances every three seconds when visible, pauses on card hover/focus, and respects reduced motion. No drag/swipe. Arrow controls retained.
